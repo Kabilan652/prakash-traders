@@ -1,73 +1,127 @@
 import { useEffect, useState } from "react";
 import "react-multi-carousel/lib/styles.css";
-import axios from 'axios';
+import axios from "axios";
 import Carousel from "react-multi-carousel";
 import { Link } from "react-router-dom";
 import { SERVER_URL } from "../App";
 import Loading from "./Loading";
+import categoriesData from "../../DB/categories.json";
 
+//  SWITCH MODE
+const USE_DEMO_DATA = true; // true = JSON demo | false = server API
 
 const CategorySlider = () => {
+  const [data, setData] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
 
-	const [data, setData] = useState([]);
-	const [isLoading, setIsLoading] = useState(false);
+  const getData = async () => {
+    setIsLoading(true);
 
-	const getData = async () => {
-		setIsLoading(true);
-		try {
-			const res = await axios.get(`${SERVER_URL}/category`);
-			setData(res.data.categories)
-			console.log(res.data.categories)
-			setIsLoading(false);
-		} catch (error) {
-			console.log(error)
-			setIsLoading(false);
-		}
+    if (USE_DEMO_DATA) {
+      setTimeout(() => {
+        setData(categoriesData.categories);
+        setIsLoading(false);
+      }, 800);
+      return;
+    }
 
-	}
+    try {
+      // const res = await axios.get(`${SERVER_URL}/category`);
+      // setData(res.data.categories);
+      setIsLoading(false);
+    } catch (error) {
+      console.log(error);
+      setIsLoading(false);
+    }
+  };
 
-	useEffect(() => {
-		getData();
-	}, [])
+  useEffect(() => {
+    getData();
+  }, []);
 
-	const responsive = {
-		desktop: {
-			breakpoint: { max: 3000, min: 1024 },
-			items: 10,
-			slidesToSlide: 10 // optional, default to 1.
-		},
-		tablet: {
-			breakpoint: { max: 1024, min: 464 },
-			items: 9,
-			slidesToSlide: 10 // optional, default to 1.
-		},
-		mobile: {
-			breakpoint: { max: 464, min: 0 },
-			items: 9,
-			slidesToSlide: 10 // optional, default to 1.
-		}
-	};
-	return (
-		<div className="container py-4">
-			{isLoading && <div className="flex items-center justify-center h-48"><Loading text={"Loading..."} /></div>}
-			{!isLoading && <Carousel
-				responsive={responsive}
-				infinite={true}
-			>
-				{
-					data.map((e, index) => {
-						return (
-							<div key={index}>
-								<Link to={`/${e.category}`}>
-									<img src={e.category_image} alt={e.category} />
-								</Link>
-							</div>
-						)
-					})
-				}
-			</Carousel>}
-		</div>
-	)
-}
+  const responsive = {
+    desktop: {
+      breakpoint: { max: 3000, min: 1024 },
+      items: 10,
+      slidesToSlide: 10
+    },
+    tablet: {
+      breakpoint: { max: 1024, min: 464 },
+      items: 9,
+      slidesToSlide: 9
+    },
+    mobile: {
+      breakpoint: { max: 464, min: 0 },
+      items: 1, // carousel hidden on mobile
+      slidesToSlide: 1
+    }
+  };
 
-export default CategorySlider
+  // Split data into 2 rows for mobile: first row = 5 items, second row = remaining
+  const getMobileRows = () => {
+    const firstRow = data.slice(0, 5);
+    const secondRow = data.slice(5);
+    return [firstRow, secondRow];
+  };
+
+  return (
+    <div className="container py-4">
+		
+      {/* Heading */}
+      <center><h2 className="text-2xl font-bold mb-4">CATEGORIES</h2></center><br />
+
+      {isLoading && (
+        <div className="flex items-center justify-center h-48">
+          <Loading text="Loading..." />
+        </div>
+      )}
+
+      {/* Desktop & Tablet Carousel */}
+      {!isLoading && (
+        <div className="hidden sm:block">
+          <Carousel
+            responsive={responsive}
+            infinite
+            arrows={true}
+            renderButtonGroupOutside={true}
+          >
+            {data.map((e, index) => (
+              <div key={index} className="px-2 text-center">
+                <Link to={`/${e.category}`}>
+                  <img
+                    src={e.category_image}
+                    alt={e.category}
+                    className="w-full object-contain rounded-lg"
+                  />
+                  <p className="mt-2 text-sm font-medium">{e.category}</p>
+                </Link>
+              </div>
+            ))}
+          </Carousel>
+        </div>
+      )}
+
+      {/* Mobile 2 Rows */}
+      {!isLoading && (
+        <div className="sm:hidden mt-4">
+          {getMobileRows().map((row, rowIndex) => (
+            <div key={rowIndex} className="grid grid-cols-5 gap-4 mb-4">
+              {row.map((e, index) => (
+                <Link key={index} to={`/${e.category}`} className="text-center">
+                  <img
+                    src={e.category_image}
+                    alt={e.category}
+                    className="w-full object-contain rounded-lg"
+                  />
+                  <p className="mt-2 text-sm font-medium">{e.category}</p>
+                </Link>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default CategorySlider;

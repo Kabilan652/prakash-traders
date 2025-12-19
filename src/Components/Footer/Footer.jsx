@@ -1,100 +1,93 @@
-import { FaInstagram, FaLinkedin, FaYoutube, FaTwitter, FaFacebookF } from "react-icons/fa";
+import {
+  FaInstagram,
+  FaLinkedin,
+  FaYoutube,
+  FaTwitter,
+  FaFacebookF,
+} from "react-icons/fa";
+
 const Footer = () => {
-	return (
-		<footer className="text-white bg-zinc-900 py-8">
-			<div className="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-				{/* Connect With Us */}
-				<div className="space-y-4 border-r-2 pr-4">
-					<div className="flex flex-col space-y-2">
-						<label htmlFor="email" className="text-sm font-semibold">CONNECT WITH US</label>
-						<input
-							type="email"
-							id="email"
-							placeholder="Enter Email ID"
-							className="bg-white text-white p-2 rounded"
-						/>
-						<div className="flex space-x-4">
-							<FaFacebookF className="hover:text-blue-900 w-8 h-8" />
-							<FaInstagram className="hover:text-pink-500 w-8 h-8" />
-							<FaLinkedin className="hover:text-blue-500 w-8 h-8" />
-							<FaTwitter className="hover:text-blue-400 w-8 h-8" />
-							<FaYoutube className="hover:text-red-600 w-8 h-8"/>
-						</div>
-					</div>
-					<div className="flex space-x-4">
-						<a href="#" className="hover:text-gray-400">
-							<i className="fab fa-youtube"></i> {/* Replace with the actual YouTube icon */}
-						</a>
-						<a href="#" className="hover:text-gray-400">
-							<i className="fab fa-facebook"></i> {/* Replace with the actual Facebook icon */}
-						</a>
-						<a href="#" className="hover:text-gray-400">
-							<i className="fab fa-instagram"></i> {/* Replace with the actual Instagram icon */}
-						</a>
-						<a href="#" className="hover:text-gray-400">
-							<i className="fab fa-linkedin"></i> {/* Replace with the actual LinkedIn icon */}
-						</a>
-						<a href="#" className="hover:text-gray-400">
-							<i className="fab fa-twitter"></i> {/* Replace with the actual Twitter icon */}
-						</a>
-					</div>
-					<p className="text-xs mt-4">&copy; Copyright 2023 Croma. All rights reserved</p>
-				</div>
+  return (
+    <footer className="bg-zinc-900 text-white mt-10">
+      <div className="container mx-auto px-4 py-10">
 
-				{/* Useful Links */}
-				<div className="grid grid-cols-2 gap-4 border-r-2">
-					<div className="space-y-2">
-						<h5 className="text-sm font-semibold">USEFUL LINKS</h5>
-						<ul className="space-y-1">
-							<li><a href="#" className="hover:text-gray-400">About Croma</a></li>
-							<li><a href="#" className="hover:text-gray-400">Help And Support</a></li>
-							<li><a href="#" className="hover:text-gray-400">FAQs</a></li>
-							<li><a href="#" className="hover:text-gray-400">Buying Guide</a></li>
-							<li><a href="#" className="hover:text-gray-400">Return Policy</a></li>
-							<li><a href="#" className="hover:text-gray-400">B2B Orders</a></li>
-							<li><a href="#" className="hover:text-gray-400">Store Locator</a></li>
-							<li><a href="#" className="hover:text-gray-400">E-Waste</a></li>
-							<li><a href="#" className="hover:text-gray-400">Franchise Opportunity</a></li>
-						</ul>
-					</div>
-					<div className="space-y-2">
-						<h5 className="text-sm font-semibold">&nbsp;</h5>
-						<ul className="space-y-1">
-							<li><a href="#" className="hover:text-gray-400">Site Map</a></li>
-							<li><a href="#" className="hover:text-gray-400">Careers At Croma</a></li>
-							<li><a href="#" className="hover:text-gray-400">Terms Of Use</a></li>
-							<li><a href="#" className="hover:text-gray-400">Disclaimer</a></li>
-							<li><a href="#" className="hover:text-gray-400">Privacy Policy</a></li>
-							<li><a href="#" className="hover:text-gray-400">Unboxed</a></li>
-							<li><a href="#" className="hover:text-gray-400">Gift Card</a></li>
-							<li><a href="#" className="hover:text-gray-400">Croma E-Star</a></li>
-						</ul>
-					</div>
-				</div>
+        {/* GRID */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
 
-				{/* Products */}
-				<div className="space-y-2">
-					<h5 className="text-sm font-semibold">PRODUCTS</h5>
-					<ul className="space-y-1">
-						<li><a href="#" className="hover:text-gray-400">Televisions & Accessories</a></li>
-						<li><a href="#" className="hover:text-gray-400">Home Appliances</a></li>
-						<li><a href="#" className="hover:text-gray-400">Phones & Wearables</a></li>
-						<li><a href="#" className="hover:text-gray-400">Computers & Tablets</a></li>
-						<li><a href="#" className="hover:text-gray-400">Kitchen Appliances</a></li>
-						<li><a href="#" className="hover:text-gray-400">Audio & Video</a></li>
-						<li><a href="#" className="hover:text-gray-400">Health & Fitness</a></li>
-						<li><a href="#" className="hover:text-gray-400">Grooming & Personal Care</a></li>
-						<li><a href="#" className="hover:text-gray-400">Cameras & Accessories</a></li>
-						<li><a href="#" className="hover:text-gray-400">Smart Devices</a></li>
-						<li><a href="#" className="hover:text-gray-400">Gaming</a></li>
-						<li><a href="#" className="hover:text-gray-400">Accessories</a></li>
-						<li><a href="#" className="hover:text-gray-400">Top Brands</a></li>
-					</ul>
-				</div>
-			</div>
-		</footer>
+          {/* ================= CONNECT ================= */}
+          <div className="space-y-4 md:border-r md:pr-6">
+            <h5 className="text-sm font-semibold tracking-wide">
+              CONNECT WITH US
+            </h5>
 
-	);
+            <input
+              type="email"
+              placeholder="Enter Email ID"
+              className="w-full p-2 rounded text-black outline-none"
+            />
+
+            {/* SOCIAL ICONS */}
+            <div className="flex justify-center md:justify-start gap-4 pt-2">
+              <FaFacebookF className="w-6 h-6 hover:text-blue-500 cursor-pointer" />
+              <FaInstagram className="w-6 h-6 hover:text-pink-500 cursor-pointer" />
+              <FaLinkedin className="w-6 h-6 hover:text-blue-400 cursor-pointer" />
+              <FaTwitter className="w-6 h-6 hover:text-sky-400 cursor-pointer" />
+              <FaYoutube className="w-6 h-6 hover:text-red-500 cursor-pointer" />
+            </div>
+
+            <p className="text-xs text-gray-400 pt-4 text-center md:text-left">
+              © 2023 Croma. All rights reserved
+            </p>
+          </div>
+
+          {/* ================= USEFUL LINKS ================= */}
+          <div className="grid grid-cols-2 gap-6 md:border-r md:px-6">
+            <div>
+              <h5 className="text-sm font-semibold mb-3">USEFUL LINKS</h5>
+              <ul className="space-y-2 text-sm text-gray-300">
+                <li>About Croma</li>
+                <li>Help & Support</li>
+                <li>FAQs</li>
+                <li>Buying Guide</li>
+                <li>Return Policy</li>
+                <li>B2B Orders</li>
+                <li>Store Locator</li>
+              </ul>
+            </div>
+
+            <div className="pt-6 md:pt-0">
+              <ul className="space-y-2 text-sm text-gray-300">
+                <li>Careers</li>
+                <li>Terms of Use</li>
+                <li>Privacy Policy</li>
+                <li>Disclaimer</li>
+                <li>Gift Card</li>
+                <li>Unboxed</li>
+                <li>E-Star</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* ================= PRODUCTS ================= */}
+          <div>
+            <h5 className="text-sm font-semibold mb-3">PRODUCTS</h5>
+            <ul className="space-y-2 text-sm text-gray-300">
+              <li>Televisions</li>
+              <li>Home Appliances</li>
+              <li>Phones & Wearables</li>
+              <li>Computers & Tablets</li>
+              <li>Kitchen Appliances</li>
+              <li>Audio & Video</li>
+              <li>Health & Fitness</li>
+              <li>Gaming</li>
+              <li>Accessories</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </footer>
+  );
 };
 
 export default Footer;

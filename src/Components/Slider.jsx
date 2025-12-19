@@ -18,7 +18,7 @@ const Slider = () => {
 		}
 	}
 	return (
-		<div>
+		<div className="relative overflow-hidden z-10">
 			<Carousel
 				responsive={responsive}
 				showDots={true}
@@ -26,7 +26,7 @@ const Slider = () => {
 				autoPlay={true}
 				autoPlaySpeed={3000}
 			>
-				<div><img src="https://i.ibb.co/LrctsqD/slider1.jpg" alt="slider1" /></div>
+		
 				<div><img src="https://i.ibb.co/MNVx1CC/slider2.jpg" alt="slider1" /></div>
 				<div><img src="https://i.ibb.co/hRjRXxP/slider3.jpg" alt="slider1" /></div>
 				<div><img src="https://i.ibb.co/g4GrXy2/slider4.jpg" alt="slider1" /></div>

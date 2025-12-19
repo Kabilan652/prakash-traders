@@ -7,6 +7,9 @@ import Profile from "../Components/auth/Profile"
 import UserAddress from "../Components/auth/UserAddress"
 import Login from "../Components/auth/Login"
 import Cart from "../Components/Cart"
+import Mobile from "../Components/Product/Mobile"
+import dashboard from "../Components/AdminDashboard"
+import AdminDashboard from "../Components/AdminDashboard"
 
 const AllRoutes = () => {
 	return (
@@ -30,6 +33,12 @@ const AllRoutes = () => {
 				</PrivateRoute>
 			} />
 			<Route path="/login" element={<Login />} />
+
+			<Route path="/mobile" element={<Mobile/>}/>
+<Route path="/dashboard" element={<AdminDashboard />} />
+
+
+			
 		</Routes>
 	)
 }

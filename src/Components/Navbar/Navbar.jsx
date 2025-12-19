@@ -1,5 +1,4 @@
 import { IoMenuOutline } from "react-icons/io5";
-import { IoCloseOutline } from "react-icons/io5";
 import { FaRegUserCircle, FaRegHeart } from "react-icons/fa";
 import { FaRegAddressBook } from "react-icons/fa6";
 import { MdOutlineDevices } from "react-icons/md";
@@ -9,204 +8,413 @@ import { RiCustomerService2Line } from "react-icons/ri";
 import { AiOutlineLogout, AiOutlineLogin } from "react-icons/ai";
 import { CiSearch } from "react-icons/ci";
 import { useContext, useEffect, useState } from "react";
-import { Button, Drawer, DrawerBody, DrawerCloseButton, DrawerContent, DrawerHeader, DrawerOverlay, List, ListItem, useDisclosure } from "@chakra-ui/react";
+import { useNavigate } from "react-router-dom";
+import {
+  Button,
+  Drawer,
+  DrawerBody,
+  DrawerCloseButton,
+  DrawerContent,
+  DrawerHeader,
+  DrawerOverlay,
+  List,
+  ListItem,
+  useDisclosure,
+} from "@chakra-ui/react";
 import { Link } from "react-router-dom";
-import { IoLocationOutline } from "react-icons/io5";
-import { MdOutlineModeEdit } from "react-icons/md";
-import { FaShoppingCart } from "react-icons/fa";
-import { FaUser } from "react-icons/fa";
+import { FaShoppingCart, FaUser } from "react-icons/fa";
 import { ContextProvider } from "../../Context/Context";
 import Account from "../auth/Account";
 import axios from "axios";
 import { SERVER_URL } from "../../App";
 import ProductCard from "../ProductCard";
+import SearchBar from "./SearchBar";
+
+
+
 const Navbar = () => {
-	const [isOpenMenu, setIsOpenMenu] = useState(true)
-	const { isOpen, onOpen, onClose } = useDisclosure()
-	const [isHovered, setIsHovered] = useState(false); 63
-	const { isAuth, setIsAuth, token, setToken } = useContext(ContextProvider);
-	const [showPopup, setShowPopup] = useState(false);
-	const [query, setQuery] = useState("");
-	const [window, setWindow] = useState(false);
-	const [data, setData] = useState(null)
-	const fetchData = async () => {
-		try {
-			const res = await axios.get(`${SERVER_URL}/product?q=${query}`);
-			console.log(res.data.product);
-			setData(res.data.product)
-		} catch (error) {
-			console.log(error);
-		}
-	}
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const { isAuth, setIsAuth, token, setToken } = useContext(ContextProvider);
 
-	useEffect(() => {
-		const delay = setTimeout(() => {
-			fetchData();
-		}, 2000)
-		return () => clearInterval(delay)
-	}, [query])
+  const [isHovered, setIsHovered] = useState(false);
+  const [showPopup, setShowPopup] = useState(false);
+  const [query, setQuery] = useState("");
+  const [window, setWindow] = useState(false);
+  const [data, setData] = useState(null);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
 
-	const handleSearch = (e) => {
-		const value = e.target.value;
-		setQuery(value);
-		setWindow(value !== "");
-	};
+  const [openCategory, setOpenCategory] = useState(null);
 
-	const dataForSidebar = [
-		{ icon: <FaRegUserCircle className="w-8 h-8" />, name: "My Profile", footer: "Edit your basic details", link: "/profile" },
-		{ icon: <FaRegAddressBook className="w-8 h-8" />, name: "My Address", footer: "manege your saved address", link: "/address" },
-		{ icon: <LuCodesandbox className="w-8 h-8" />, name: "My Orders", footer: "view, track, cancel orders and buy again", link: "/" },
-		{ icon: <PiMedalLight className="w-8 h-8" />, name: "My Rewards", footer: "exculive offers and royalty rewards for you", link: "/" },
-		{ icon: <FaRegHeart className="w-8 h-8" />, name: "My Wishlist", footer: "have a look your favourite product", link: "/" },
-		{ icon: <MdOutlineDevices className="w-8 h-8" />, name: "My Device & Plan", footer: "manage your device and plan", link: "/" },
-		{ icon: <RiCustomerService2Line className="w-8 h-8" />, name: "My Services Request", footer: "manege complaint feedback and service request", link: "/" },
-	]
+  
+const navigate = useNavigate();
 
-	const handleLogout = () => {
-		setIsAuth(false);
-		setShowPopup(false);
-		localStorage.removeItem("token");
-		setToken(null);
-	}
-
-	const handleLogin = () => {
-		setShowPopup(true);
-	}
-
-	const handlePopupClose = () => {
-		setShowPopup(false);
-	}
+  const toggleCategory = (name) => {
+    setOpenCategory(openCategory === name ? null : name);
+  };
 
 
-	let Links = [
-		{ name: "home", link: "/" },
-		{ name: "mens", link: "/mens" },
-		{ name: "womens", link: "womens" },
-		{ name: "electronics", link: "/electronics" },
-		{ name: "jewellery", link: "/jewellery" }
-	]
+  const Links = [
+    { name: "home", link: "/" },
+    { name: "wishlist", link: "/mens" },
+    { name: "cart", link: "/womens" },
+    { name: "electronics", link: "/electronics" },
+    { name: "Furniture", link: "/jewellery" },
+  ];
 
-	return (
-		<>
-			<Drawer placement="left" onClose={onClose} isOpen={isOpen}>
-				<DrawerOverlay />
-				<DrawerContent>
-					<DrawerCloseButton />
-					<DrawerHeader borderBottomWidth='2px'>Menu</DrawerHeader>
-					<DrawerBody p={0}>
-						<List display='flex' flexDirection="column">
-							{
-								Links.map((e, index) =>
-									<ListItem key={index}>
-										<Link to={e.link}><Button bg="none" textTransform="uppercase">{e.icon}&nbsp;{e.name}</Button></Link>
-									</ListItem>
-								)
-							}
-						</List>
-					</DrawerBody>
-				</DrawerContent>
-			</Drawer>
-			<header className="w-full p-5">
-				<nav className="container flex items-center justify-between">
-					<div className="flex items-center gap-14">
-						<button onClick={onOpen} className="md:hidden flex gap-1 items-center"><IoMenuOutline className="w-8 h-8" /></button>
-						<Link to="/">
-							<img src="https://media-ik.croma.com/prod/https://media.croma.com/image/upload/v1637759004/Croma%20Assets/CMS/Category%20icon/Final%20icon/Croma_Logo_acrkvn.svg" alt="croma_logo" />
-						</Link>
-						<div className="">
-							<button
-								onClick={() => setIsOpenMenu(!isOpenMenu)}
-								className="flex gap-1 items-center"
-							>{isOpenMenu ? <IoMenuOutline className="w-8 h-8" /> : <IoCloseOutline className="w-8 h-8" />}Menu
-							</button>
-						</div>
-					</div>
-					<div className="flex items-center bg-white text-black px-3 py-2 rounded-md w-96 relative">
-						<input
-							type="text"
-							className="outline-none w-full"
-							placeholder="What are you looking for?"
-							onChange={handleSearch}
-						/>
-						<button><CiSearch className="w-6 h-6" /></button>
+  const dataForSidebar = [
+    { icon: <FaRegUserCircle className="w-8 h-8" />, name: "My Profile", link: "/profile" },
+    { icon: <FaRegAddressBook className="w-8 h-8" />, name: "My Address", link: "/address" },
+    { icon: <LuCodesandbox className="w-8 h-8" />, name: "My Orders", link: "/" },
+    { icon: <PiMedalLight className="w-8 h-8" />, name: "My Rewards", link: "/" },
+    { icon: <FaRegHeart className="w-8 h-8" />, name: "My Wishlist", link: "/" },
+    { icon: <MdOutlineDevices className="w-8 h-8" />, name: "My Device & Plan", link: "/" },
+    { icon: <RiCustomerService2Line className="w-8 h-8" />, name: "My Services Request", link: "/" },
+  ];
 
-						{window && (
-							<div className="absolute top-full left-0 bg-white border shadow-md w-full mt-1 z-10 max-h-64 overflow-y-auto custom-scrollbar">
-								{data && data.length > 0 ?
-									(data.map((e, index) => <ProductCard key={index} {...e} />)) : (
-										<div className="px-3 py-2 text-gray-500">No results found</div>
-									)}
-							</div>
-						)}
-					</div>
+      const categories = [
+      {
+        name: "ELECTRONICS",
+        sub: ["Mobiles", "Laptops", "Headphones", "Cameras"]
+      },
+      {
+        name: "FURNITURE",
+        sub: ["Men", "Women", "Kids", "Footwear"]
+      },
+      {
+        name: "HOME APPLIANCES",
+        sub: ["Refrigerators", "Washing Machines", "Microwaves"]
+      }
+    ];
+    const categoryRoutes = {
+      Mobiles: "/mobile",
+      Laptops: "/category/laptops",
+      Headphones: "/category/headphones",
+      Cameras: "/category/cameras",
 
-					<div className="flex items-center gap-9">
-						<button className="flex gap-1 items-center"><IoLocationOutline /><span className="text-xs">Patna, 201206</span><MdOutlineModeEdit /></button>
-						<div
-							className="relative"
-							onMouseEnter={() => setIsHovered(true)}
-							onMouseLeave={() => setIsHovered(false)}
-						>
-							<FaUser className="w-6 h-6" />
-							{isHovered &&
-								<div className="overflow-y-auto custom-scrollbar text-lg absolute top-full -right-20 w-80 bg-slate-900 p-4 h-[590px] z-10 flex items-left flex-col gap-7">
-									{dataForSidebar.map((e, index) => {
-										return (
-											<div key={index} className="flex items-center gap-6" >
-												{e.icon}
-												<Link to={e.link}>
-													<p className="font-semibold">{e.name}</p>
-													<p className="text-xs">{e.footer}</p>
-												</Link>
-											</div>
-										)
-									})}
-									<div className="flex items-center gap-6 font-semibold">
-										{
-											token && isAuth ?
-												<>
-													<AiOutlineLogout className="w-8 h-8" />
-													<button
-														onClick={handleLogout}
-													>
-														Logout
-													</button>
-												</>
-												:
-												<>
-													<AiOutlineLogin className="w-8 h-8" />
-													<button
-														onClick={handleLogin}
-													>
-														Login
-													</button>
-												</>
-										}
-									</div>
-								</div >
-							}
-						</div>
-						<div className="relative">
-							<Link to="/cart">
-								<FaShoppingCart className="w-6 h-6" />
-								<span className="absolute top-0 right-0 bg-green-500 text-black rounded-full w-4 h-4 flex items-center justify-center text-xs">
-									3
-								</span>
-							</Link>
-						</div>
-						<div>
-						</div>
-					</div>
-				</nav>
-			</header>
-			{
-				showPopup &&
-				<div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-40 z-50">
-					<Account onClose={handlePopupClose} />
-				</div>
-			}
-		</>
-	)
-}
+      Men: "/category/men",
+      Women: "/category/women",
+      Kids: "/category/kids",
+      Footwear: "/category/footwear",
 
-export default Navbar
+      Refrigerators: "/category/refrigerators",
+      "Washing Machines": "/category/washing-machines",
+      Microwaves: "/category/microwaves",
+    };
+
+
+  const fetchData = async () => {
+    try {
+      const res = await axios.get(`${SERVER_URL}/product?q=${query}`);
+      setData(res.data.product);
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+  useEffect(() => {
+    const delay = setTimeout(fetchData, 500);
+    return () => clearTimeout(delay);
+  }, [query]);
+
+  const handleSearch = (e) => {
+    const value = e.target.value;
+    setQuery(value);
+    setWindow(value !== "");
+  };
+
+  const handleLogout = () => {
+    setIsAuth(false);
+    setShowPopup(false);
+    localStorage.removeItem("token");
+    setToken(null);
+  };
+
+  return (
+    <>
+      {/* SIDEBAR */}
+      <Drawer placement="left" onClose={onClose} isOpen={isOpen}>
+        <DrawerOverlay />
+        <DrawerContent>
+          <DrawerCloseButton
+            color="black"
+            bg="gray.200"     
+            _hover={{
+              bg: "gray.300",
+              color: "red",
+            }}
+            _focus={{
+              boxShadow: "none",
+            }}
+            borderRadius="md"
+          />
+
+          <DrawerHeader borderBottomWidth="1px">Menu</DrawerHeader>
+         <DrawerBody p={0} className="flex flex-col h-full">
+
+          {/* TOP CONTENT */}
+          <div className="px-4 pt-4">
+
+            {/* 🔸 HEADING */}
+            <h2 className="text-gray-600 text-lg font-semibold mb-3">
+              All Categories
+            </h2>
+
+            {/* 🔸 CATEGORY LIST */}
+            <div className="space-y-2">
+              {categories.map((cat) => (
+            <div key={cat.name}>
+              
+              {/* CATEGORY HEADER */}
+              <button
+                onClick={() =>
+                  setOpenCategory(openCategory === cat.name ? null : cat.name)
+                }
+                className="w-full flex justify-between py-2 font-semibold text-black"
+              >
+                {cat.name}
+                <span>{openCategory === cat.name ? "▲" : "▼"}</span>
+              </button>
+
+              {/* SUB CATEGORIES */}
+              {openCategory === cat.name && (
+                <div className="pl-4 space-y-1">
+                  {cat.sub.map((sub) => (
+                    <p
+                      key={sub}
+                      onClick={() => {
+                        onClose();                         // close drawer
+                        navigate(categoryRoutes[sub]);    // navigate
+                      }}
+                      className="text-orange-500 cursor-pointer hover:underline"
+                    >
+                      {sub}
+                    </p>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+
+            </div>
+
+            {/*  DIVIDER */}
+            <hr className="my-4" />
+
+            {/*  MAIN LINKS (HOME, MENS...) */}
+            <List>
+              {Links.map((e, i) => (
+                <ListItem key={i}>
+                  <Link to={e.link}>
+                    <Button
+                      w="100%"
+                      justifyContent="flex-start"
+                      bg="none"
+                      textTransform="uppercase"
+                      onClick={onClose}
+                    >
+                      {e.name}
+                    </Button>
+                  </Link>
+                </ListItem>
+              ))}
+            </List>
+          </div>
+
+     {/* 🌊 BOTTOM WAVE DESIGN */}
+<div className="mt-auto relative">
+  <svg
+    viewBox="0 0 1440 120"
+    className="w-full h-[90px]"
+    preserveAspectRatio="none"
+  >
+    {/* Light orange back wave */}
+    <path
+      fill="#FDBA74"
+      d="M0,40 C240,80 480,0 720,20 960,40 1200,80 1440,30 L1440,120 L0,120 Z"
+    />
+
+    {/* Dark orange front wave */}
+    <path
+      fill="#F97316"
+      d="M0,60 C240,20 480,80 720,50 960,20 1200,40 1440,60 L1440,120 L0,120 Z"
+    />
+  </svg>
+
+  <p className="absolute bottom-3 w-full text-center text-white font-semibold">
+    © PRAKSH TRADERS
+  </p>
+</div>
+
+
+</DrawerBody>
+
+        </DrawerContent>
+      </Drawer>
+
+      {/* NAVBAR */}
+      
+      <header className="fixed top-0 left-0 w-full bg-black text-white z-50 shadow-md">
+        <nav className="container mx-auto flex items-center justify-between px-5 py-4">
+
+          {/* LEFT SECTION */}
+          <div className="flex items-center gap-10">
+
+            {/* MOBILE MENU (LEFT MOST) */}
+            <button onClick={onOpen} className="md:hidden">
+              <IoMenuOutline className="w-8 h-8" />
+            </button>
+
+            {/* LOGO */}
+            <Link to="/">
+              <img
+                src="../src/assets/images/logo.png"
+                alt="logo"
+                width="220"
+              />
+            </Link>
+
+            {/* DESKTOP MENU (AFTER LOGO) */}
+            <button onClick={onOpen} className="hidden md:flex">
+              <IoMenuOutline className="w-8 h-8" />
+            </button>
+          </div>
+
+          {/* SEARCH DESKTOP */}
+          <div className="hidden md:flex flex-1 mx-6 relative">
+            <SearchBar handleSearch={handleSearch} window={window} data={data} />
+            {window && (
+              <div className="absolute top-full left-0 bg-white text-black w-full z-10">
+                {data?.length
+                  ? data.map((e, i) => <ProductCard key={i} {...e} />)
+                  : <p className="p-2">No results</p>}
+              </div>
+            )}
+          </div>
+
+          {/* RIGHT ICONS */}
+          <div className="flex items-center gap-6">
+            <button className="md:hidden" onClick={() => setMobileSearchOpen(!mobileSearchOpen)}>
+              <CiSearch className="w-7 h-7" />
+            </button>
+
+            <Link to="/wishlist">
+              <FaRegHeart className="w-6 h-6" />
+            </Link>
+
+            <div
+              onMouseEnter={() => setIsHovered(true)}
+              onMouseLeave={() => setIsHovered(false)}
+              className="relative"
+            >
+              <FaUser className="w-6 h-6" />
+              {isHovered && (
+                <div className="absolute right-0 top-full bg-slate-900 p-4 w-72 z-20">
+                  {dataForSidebar.map((e, i) => (
+                    <Link key={i} to={e.link} className="flex gap-4 py-2">
+                      {e.icon}
+                      {e.name}
+                    </Link>
+                  ))}
+                  {token && isAuth ? (
+                    <button onClick={handleLogout} className="flex gap-3 mt-3">
+                      <AiOutlineLogout /> Logout
+                    </button>
+                  ) : (
+                    <button onClick={() => setShowPopup(true)} className="flex gap-3 mt-3">
+                      <AiOutlineLogin /> Login
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <Link to="/cart">
+              <FaShoppingCart className="w-6 h-6" />
+            </Link>
+          </div>
+        </nav>
+      </header>
+      {/* 🔥 Animated Announcement Bar */}
+<div
+  style={{
+    width: "100%",
+    background: "linear-gradient(90deg, #FFD60A, #ffb700)",
+    color: "#000",
+    fontWeight: 600,
+    letterSpacing: "0.7px",
+    padding: "12px 0",
+    paddingTop : "10px",
+    position: "fixed",
+    top: "80px",
+    zIndex: 40,
+    whiteSpace: "nowrap",
+    overflow: "hidden",
+    left: 0,
+  }}
+>
+
+  <style>
+  {`
+    .marquee {
+      overflow: hidden;
+      width: 100%;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 15s linear infinite;
+    }
+
+    .marquee-text {
+      padding-right: 60px;
+      font-weight: 600;
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+  `}
+</style>
+
+<div className="marquee">
+  <div className="marquee-track">
+    <div className="marquee-text">
+      🚚💨 Mega Sale Today! • Free Delivery on ALL Orders! • Extra 10% OFF on Gaming PCs 🔥 • Limited Time Offer ⚡
+    </div>
+    <div className="marquee-text">
+      🚚💨 Mega Sale Today! • Free Delivery on ALL Orders! • Extra 10% OFF on Gaming PCs 🔥 • Limited Time Offer ⚡
+    </div>
+  </div>
+</div>
+
+</div>
+
+
+      {/* MOBILE SEARCH */}
+      {mobileSearchOpen && (
+        <div className="md:hidden mt-[80px] p-4 bg-white">
+          <SearchBar autoFocus />
+        </div>
+      )}
+
+      {/* LOGIN POPUP */}
+      {showPopup && (
+        <div className="fixed inset-0 bg-black bg-opacity-40 z-50 flex justify-center items-center">
+          <Account onClose={() => setShowPopup(false)} />
+        </div>
+      )}
+
+     <div className="pt-[140px]" />
+
+    </>
+  );
+};
+
+export default Navbar;
