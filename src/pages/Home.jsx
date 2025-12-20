@@ -10,13 +10,10 @@ const Home = () => {
 		<div>
 			<Slider />
 			<CategorySlider />
-			<div className="container py-4">
-				
-
-				<Personalized /><br /><br />
-				< BrandSlider />
+			<div className="container py-4"><br />
+				<Personalized /><br />
+				< BrandSlider /> <br />
 				<AllProducts />
-				<ProductPageSlider />
 
 			
 

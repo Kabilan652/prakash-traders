@@ -36,7 +36,7 @@ const Footer = () => {
             </div>
 
             <p className="text-xs text-gray-400 pt-4 text-center md:text-left">
-              © 2023 Croma. All rights reserved
+              © 2023 Prakash Traders. All rights reserved
             </p>
           </div>
 
@@ -45,7 +45,7 @@ const Footer = () => {
             <div>
               <h5 className="text-sm font-semibold mb-3">USEFUL LINKS</h5>
               <ul className="space-y-2 text-sm text-gray-300">
-                <li>About Croma</li>
+                <li>About Prakash Traders</li>
                 <li>Help & Support</li>
                 <li>FAQs</li>
                 <li>Buying Guide</li>

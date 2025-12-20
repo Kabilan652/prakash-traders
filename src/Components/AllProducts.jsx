@@ -20,28 +20,32 @@ const AllProducts = () => {
   }, []);
 
   return (
-    <div className="container mx-auto my-6 px-2">
-      <h1 className="text-lg md:text-xl font-bold text-center mb-6">
-        OUR BEST PRODUCTS
-      </h1>
+    <div className="container mx-auto my-10 px-4">
+      {/* Section Header */}
+      <div className="flex items-center justify-between mb-6">
+        <h1 className="text-xl md:text-2xl font-bold uppercase tracking-wide">
+          Our Best Products
+        </h1>
+      
+      </div>
 
-      {/* 🔥 SAME GRID STYLE AS PERSONALIZED */}
+      {/* Horizontal Scrollable Row */}
       <div
         className="
-          grid
-          grid-cols-2
-          sm:grid-cols-3
-          md:grid-cols-4
-          lg:grid-cols-6
-          gap-y-7
-          gap-x-0
-          sm:gap-x-3
-          md:gap-x-4
-          place-items-center
+          flex 
+          overflow-x-auto 
+          gap-4 
+          pb-6 
+          snap-x 
+          snap-mandatory 
+          scrollbar-hide
         "
+        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
         {data.map((product, index) => (
-          <ProductCard key={index} {...product} />
+          <div key={product._id || index} className="snap-start shrink-0">
+            <ProductCard {...product} />
+          </div>
         ))}
       </div>
     </div>

@@ -1,5 +1,5 @@
-import { IoMenuOutline } from "react-icons/io5";
-import { FaRegUserCircle, FaRegHeart } from "react-icons/fa";
+import { IoMenuOutline, IoCloseOutline } from "react-icons/io5";
+import { FaRegUserCircle, FaRegHeart, FaChevronRight } from "react-icons/fa";
 import { FaRegAddressBook } from "react-icons/fa6";
 import { MdOutlineDevices } from "react-icons/md";
 import { LuCodesandbox } from "react-icons/lu";
@@ -8,20 +8,7 @@ import { RiCustomerService2Line } from "react-icons/ri";
 import { AiOutlineLogout, AiOutlineLogin } from "react-icons/ai";
 import { CiSearch } from "react-icons/ci";
 import { useContext, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import {
-  Button,
-  Drawer,
-  DrawerBody,
-  DrawerCloseButton,
-  DrawerContent,
-  DrawerHeader,
-  DrawerOverlay,
-  List,
-  ListItem,
-  useDisclosure,
-} from "@chakra-ui/react";
-import { Link } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { FaShoppingCart, FaUser } from "react-icons/fa";
 import { ContextProvider } from "../../Context/Context";
 import Account from "../auth/Account";
@@ -30,10 +17,8 @@ import { SERVER_URL } from "../../App";
 import ProductCard from "../ProductCard";
 import SearchBar from "./SearchBar";
 
-
-
 const Navbar = () => {
-  const { isOpen, onOpen, onClose } = useDisclosure();
+  const [isOpen, setIsOpen] = useState(false); 
   const { isAuth, setIsAuth, token, setToken } = useContext(ContextProvider);
 
   const [isHovered, setIsHovered] = useState(false);
@@ -45,62 +30,42 @@ const Navbar = () => {
 
   const [openCategory, setOpenCategory] = useState(null);
 
-  
-const navigate = useNavigate();
-
-  const toggleCategory = (name) => {
-    setOpenCategory(openCategory === name ? null : name);
-  };
-
+  const navigate = useNavigate();
 
   const Links = [
-    { name: "home", link: "/" },
-    { name: "wishlist", link: "/mens" },
-    { name: "cart", link: "/womens" },
-    { name: "electronics", link: "/electronics" },
-    { name: "Furniture", link: "/jewellery" },
+    { name: "Exclusive At Croma", link: "/" },
+    { name: "Top Brands", link: "/" },
+    { name: "Croma Store Locator", link: "/" },
+    { name: "Gift Card", link: "/" },
   ];
 
-  const dataForSidebar = [
-    { icon: <FaRegUserCircle className="w-8 h-8" />, name: "My Profile", link: "/profile" },
-    { icon: <FaRegAddressBook className="w-8 h-8" />, name: "My Address", link: "/address" },
-    { icon: <LuCodesandbox className="w-8 h-8" />, name: "My Orders", link: "/" },
-    { icon: <PiMedalLight className="w-8 h-8" />, name: "My Rewards", link: "/" },
-    { icon: <FaRegHeart className="w-8 h-8" />, name: "My Wishlist", link: "/" },
-    { icon: <MdOutlineDevices className="w-8 h-8" />, name: "My Device & Plan", link: "/" },
-    { icon: <RiCustomerService2Line className="w-8 h-8" />, name: "My Services Request", link: "/" },
+  const categories = [
+    {
+      name: "Televisions & Accessories",
+      sub: ["LED TVs", "QLED TVs", "OLED TVs", "Smart TVs"],
+    },
+    {
+      name: "Home Appliances",
+      sub: ["Refrigerators", "Washing Machines", "Microwaves"],
+    },
+    {
+      name: "Phones & Wearables",
+      sub: ["Mobiles", "Smartwatches", "Tablets"],
+    },
+    {
+      name: "Computers & Tablets",
+      sub: ["Laptops", "Desktops", "Monitors"],
+    },
+    {
+        name: "Kitchen Appliances",
+        sub: ["Mixers", "Air Fryers", "Water Purifiers"],
+    },
   ];
 
-      const categories = [
-      {
-        name: "ELECTRONICS",
-        sub: ["Mobiles", "Laptops", "Headphones", "Cameras"]
-      },
-      {
-        name: "FURNITURE",
-        sub: ["Men", "Women", "Kids", "Footwear"]
-      },
-      {
-        name: "HOME APPLIANCES",
-        sub: ["Refrigerators", "Washing Machines", "Microwaves"]
-      }
-    ];
-    const categoryRoutes = {
-      Mobiles: "/mobile",
-      Laptops: "/category/laptops",
-      Headphones: "/category/headphones",
-      Cameras: "/category/cameras",
-
-      Men: "/category/men",
-      Women: "/category/women",
-      Kids: "/category/kids",
-      Footwear: "/category/footwear",
-
-      Refrigerators: "/category/refrigerators",
-      "Washing Machines": "/category/washing-machines",
-      Microwaves: "/category/microwaves",
-    };
-
+  const categoryRoutes = {
+    Mobiles: "/category/mobile",
+    Laptops: "/category/laptops",
+  };
 
   const fetchData = async () => {
     try {
@@ -129,164 +94,115 @@ const navigate = useNavigate();
     setToken(null);
   };
 
+  const dataForSidebar = [
+    { icon: <FaRegUserCircle className="w-5 h-5" />, name: "My Profile", link: "/profile" },
+    { icon: <FaRegAddressBook className="w-5 h-5" />, name: "My Address", link: "/address" },
+    { icon: <LuCodesandbox className="w-5 h-5" />, name: "My Orders", link: "/" },
+    { icon: <PiMedalLight className="w-5 h-5" />, name: "My Rewards", link: "/" },
+    { icon: <FaRegHeart className="w-5 h-5" />, name: "My Wishlist", link: "/" },
+    { icon: <MdOutlineDevices className="w-5 h-5" />, name: "My Device & Plan", link: "/" },
+    { icon: <RiCustomerService2Line className="w-5 h-5" />, name: "My Services Request", link: "/" },
+  ];
+
   return (
     <>
-      {/* SIDEBAR */}
-      <Drawer placement="left" onClose={onClose} isOpen={isOpen}>
-        <DrawerOverlay />
-        <DrawerContent>
-          <DrawerCloseButton
-            color="black"
-            bg="gray.200"     
-            _hover={{
-              bg: "gray.300",
-              color: "red",
-            }}
-            _focus={{
-              boxShadow: "none",
-            }}
-            borderRadius="md"
-          />
-
-          <DrawerHeader borderBottomWidth="1px">Menu</DrawerHeader>
-         <DrawerBody p={0} className="flex flex-col h-full">
-
-          {/* TOP CONTENT */}
-          <div className="px-4 pt-4">
-
-            {/* 🔸 HEADING */}
-            <h2 className="text-gray-600 text-lg font-semibold mb-3">
-              All Categories
-            </h2>
-
-            {/* 🔸 CATEGORY LIST */}
-            <div className="space-y-2">
-              {categories.map((cat) => (
-            <div key={cat.name}>
-              
-              {/* CATEGORY HEADER */}
-              <button
-                onClick={() =>
-                  setOpenCategory(openCategory === cat.name ? null : cat.name)
-                }
-                className="w-full flex justify-between py-2 font-semibold text-black"
-              >
-                {cat.name}
-                <span>{openCategory === cat.name ? "▲" : "▼"}</span>
-              </button>
-
-              {/* SUB CATEGORIES */}
-              {openCategory === cat.name && (
-                <div className="pl-4 space-y-1">
-                  {cat.sub.map((sub) => (
-                    <p
-                      key={sub}
-                      onClick={() => {
-                        onClose();                         // close drawer
-                        navigate(categoryRoutes[sub]);    // navigate
-                      }}
-                      className="text-orange-500 cursor-pointer hover:underline"
-                    >
-                      {sub}
-                    </p>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
-
-            </div>
-
-            {/*  DIVIDER */}
-            <hr className="my-4" />
-
-            {/*  MAIN LINKS (HOME, MENS...) */}
-            <List>
-              {Links.map((e, i) => (
-                <ListItem key={i}>
-                  <Link to={e.link}>
-                    <Button
-                      w="100%"
-                      justifyContent="flex-start"
-                      bg="none"
-                      textTransform="uppercase"
-                      onClick={onClose}
-                    >
-                      {e.name}
-                    </Button>
-                  </Link>
-                </ListItem>
-              ))}
-            </List>
-          </div>
-
-     {/* 🌊 BOTTOM WAVE DESIGN */}
-<div className="mt-auto relative">
-  <svg
-    viewBox="0 0 1440 120"
-    className="w-full h-[90px]"
-    preserveAspectRatio="none"
-  >
-    {/* Light orange back wave */}
-    <path
-      fill="#FDBA74"
-      d="M0,40 C240,80 480,0 720,20 960,40 1200,80 1440,30 L1440,120 L0,120 Z"
-    />
-
-    {/* Dark orange front wave */}
-    <path
-      fill="#F97316"
-      d="M0,60 C240,20 480,80 720,50 960,20 1200,40 1440,60 L1440,120 L0,120 Z"
-    />
-  </svg>
-
-  <p className="absolute bottom-3 w-full text-center text-white font-semibold">
-    © PRAKSH TRADERS
-  </p>
-</div>
-
-
-</DrawerBody>
-
-        </DrawerContent>
-      </Drawer>
-
-      {/* NAVBAR */}
-      
-      <header className="fixed top-0 left-0 w-full bg-black text-white z-50 shadow-md">
+      <header className="fixed top-0 left-0 w-full bg-black text-white z-50 shadow-md border-b border-gray-800">
         <nav className="container mx-auto flex items-center justify-between px-5 py-4">
-
+          
           {/* LEFT SECTION */}
           <div className="flex items-center gap-10">
-
-            {/* MOBILE MENU (LEFT MOST) */}
-            <button onClick={onOpen} className="md:hidden">
-              <IoMenuOutline className="w-8 h-8" />
-            </button>
-
-            {/* LOGO */}
             <Link to="/">
-              <img
-                src="../src/assets/images/logo.png"
-                alt="logo"
-                width="220"
-              />
+              <img src="../src/assets/images/logo.png" alt="logo" className="w-[120px] md:w-[160px]" />
             </Link>
 
-            {/* DESKTOP MENU (AFTER LOGO) */}
-            <button onClick={onOpen} className="hidden md:flex">
-              <IoMenuOutline className="w-8 h-8" />
-            </button>
+            {/* --- WRAPPER FOR MENU BUTTON AND DROPDOWN --- */}
+            <div className="relative">
+                <button 
+                    onClick={() => setIsOpen(!isOpen)} 
+                    className="flex items-center gap-2 hover:text-emerald-400 transition-colors py-2"
+                >
+                {isOpen ? <IoCloseOutline className="w-8 h-8" /> : <IoMenuOutline className="w-8 h-8" />}
+                <span className="hidden md:block font-medium">Menu</span>
+                </button>
+
+                {/* DROPDOWN MENU - Now positioned relative to the Menu button */}
+                {isOpen && (
+                <div className="absolute top-[100%] left-0 w-[300px] md:w-[380px] bg-[#1a1a1a] text-white shadow-2xl border border-gray-800 rounded-b-md animate-in fade-in slide-in-from-top-2 duration-200 z-[60]">
+                    <div className="flex flex-col max-h-[70vh] overflow-y-auto custom-scrollbar">
+                    
+                    {/* Top Static Links */}
+                    <div className="p-2">
+                        {Links.map((item, idx) => (
+                        <Link 
+                            key={idx} 
+                            to={item.link} 
+                            className="flex justify-between items-center px-4 py-3 hover:text-black hover:bg-emerald-400 rounded-md group transition-all"
+                        >
+                            <span className="text-sm font-medium">{item.name}</span>
+                            <FaChevronRight className="w-3 h-3 text-gray-500 group-hover:text-white" />
+                        </Link>
+                        ))}
+                    </div>
+
+                    <div className="bg-gray-900/50 px-6 py-3 border-y border-gray-800">
+                        <h3 className="text-xs font-bold text-gray-400 uppercase tracking-widest">Shop by Category</h3>
+                    </div>
+
+                    {/* Dynamic Categories */}
+                    <div className="p-2">
+                        {categories.map((cat) => (
+                        <div key={cat.name} className="border-b border-gray-800 last:border-0">
+                            <button
+                            onClick={() => setOpenCategory(openCategory === cat.name ? null : cat.name)}
+                            className={`w-full flex justify-between items-center px-4 py-3  hover:text-black hover:bg-emerald-400 rounded-md transition-all ${openCategory === cat.name ? 'text-teal-400' : ''}`}
+                            >
+                            <span className="text-sm font-medium">{cat.name}</span>
+                            <FaChevronRight className={`w-3 h-3 transition-transform duration-300 ${openCategory === cat.name ? 'rotate-90 text-teal-400' : 'text-gray-500'}`} />
+                            </button>
+
+                            {/* Subcategories */}
+                            {openCategory === cat.name && (
+                            <div className="bg-black/40 mx-2 mb-2 rounded-md overflow-hidden">
+                                {cat.sub.map((sub) => (
+                                <p
+                                    key={sub}
+                                    onClick={() => {
+                                    setIsOpen(false);
+                                    navigate(categoryRoutes[sub] || "/");
+                                    }}
+                                    className="px-8 py-2 text-xs text-gray-400 hover:text-white hover:bg-gray-800 cursor-pointer transition-colors"
+                                >
+                                    {sub}
+                                </p>
+                                ))}
+                            </div>
+                            )}
+                        </div>
+                        ))}
+                    </div>
+                    </div>
+                    
+                    {/* Footer inside menu */}
+                    <div className="mt-auto border-t border-gray-800 p-4 bg-black rounded-b-md">
+                        <p className="text-[10px] text-center text-gray-500 font-bold uppercase tracking-tighter">
+                        © PRAKASH TRADERS
+                        </p>
+                    </div>
+                </div>
+                )}
+            </div>
           </div>
 
           {/* SEARCH DESKTOP */}
-          <div className="hidden md:flex flex-1 mx-6 relative">
+          <div className="hidden md:flex flex-1 mx-12 relative">
             <SearchBar handleSearch={handleSearch} window={window} data={data} />
             {window && (
-              <div className="absolute top-full left-0 bg-white text-black w-full z-10">
-                {data?.length
-                  ? data.map((e, i) => <ProductCard key={i} {...e} />)
-                  : <p className="p-2">No results</p>}
+              <div className="absolute top-full left-0 bg-white text-black w-full z-10 shadow-xl max-h-[400px] overflow-y-auto">
+                {data?.length ? (
+                  data.map((e, i) => <ProductCard key={i} {...e} />)
+                ) : (
+                  <p className="p-4 text-center">No results found</p>
+                )}
               </div>
             )}
           </div>
@@ -297,30 +213,31 @@ const navigate = useNavigate();
               <CiSearch className="w-7 h-7" />
             </button>
 
-            <Link to="/wishlist">
+            <Link to="/wishlist" className="hover:text-teal-400 transition-colors">
               <FaRegHeart className="w-6 h-6" />
             </Link>
 
             <div
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={() => setIsHovered(false)}
-              className="relative"
+              className="relative py-2"
             >
-              <FaUser className="w-6 h-6" />
+              <FaUser className="w-6 h-6 cursor-pointer hover:text-teal-400" />
               {isHovered && (
-                <div className="absolute right-0 top-full bg-slate-900 p-4 w-72 z-20">
+                <div className="absolute right-0 top-full bg-[#1a1a1a] p-2 w-64 z-50 shadow-2xl border border-gray-700">
                   {dataForSidebar.map((e, i) => (
-                    <Link key={i} to={e.link} className="flex gap-4 py-2">
+                    <Link key={i} to={e.link} className="flex items-center gap-4 p-3 hover:bg-gray-800 rounded-md transition-all text-sm">
                       {e.icon}
                       {e.name}
                     </Link>
                   ))}
+                  <hr className="border-gray-700 my-2" />
                   {token && isAuth ? (
-                    <button onClick={handleLogout} className="flex gap-3 mt-3">
+                    <button onClick={handleLogout} className="flex items-center gap-3 w-full p-3 hover:bg-red-900/20 text-red-400 text-sm">
                       <AiOutlineLogout /> Logout
                     </button>
                   ) : (
-                    <button onClick={() => setShowPopup(true)} className="flex gap-3 mt-3">
+                    <button onClick={() => setShowPopup(true)} className="flex items-center gap-3 w-full p-3 hover:bg-teal-900/20 text-teal-400 text-sm font-semibold">
                       <AiOutlineLogin /> Login
                     </button>
                   )}
@@ -328,91 +245,37 @@ const navigate = useNavigate();
               )}
             </div>
 
-            <Link to="/cart">
+            <Link to="/cart" className="hover:text-teal-400 transition-colors">
               <FaShoppingCart className="w-6 h-6" />
             </Link>
           </div>
         </nav>
       </header>
-      {/* 🔥 Animated Announcement Bar */}
-<div
-  style={{
-    width: "100%",
-    background: "linear-gradient(90deg, #FFD60A, #ffb700)",
-    color: "#000",
-    fontWeight: 600,
-    letterSpacing: "0.7px",
-    padding: "12px 0",
-    paddingTop : "10px",
-    position: "fixed",
-    top: "80px",
-    zIndex: 40,
-    whiteSpace: "nowrap",
-    overflow: "hidden",
-    left: 0,
-  }}
->
 
-  <style>
-  {`
-    .marquee {
-      overflow: hidden;
-      width: 100%;
-      white-space: nowrap;
-    }
-
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marquee 15s linear infinite;
-    }
-
-    .marquee-text {
-      padding-right: 60px;
-      font-weight: 600;
-    }
-
-    @keyframes marquee {
-      0% {
-        transform: translateX(0%);
-      }
-      100% {
-        transform: translateX(-50%);
-      }
-    }
-  `}
-</style>
-
-<div className="marquee">
-  <div className="marquee-track">
-    <div className="marquee-text">
-      🚚💨 Mega Sale Today! • Free Delivery on ALL Orders! • Extra 10% OFF on Gaming PCs 🔥 • Limited Time Offer ⚡
-    </div>
-    <div className="marquee-text">
-      🚚💨 Mega Sale Today! • Free Delivery on ALL Orders! • Extra 10% OFF on Gaming PCs 🔥 • Limited Time Offer ⚡
-    </div>
-  </div>
-</div>
-
-</div>
-
-
-      {/* MOBILE SEARCH */}
+      {/* MOBILE SEARCH BAR */}
       {mobileSearchOpen && (
-        <div className="md:hidden mt-[80px] p-4 bg-white">
+        <div className="md:hidden fixed top-[72px] left-0 w-full p-4 bg-black z-40 border-b border-gray-800">
           <SearchBar autoFocus />
         </div>
       )}
 
       {/* LOGIN POPUP */}
       {showPopup && (
-        <div className="fixed inset-0 bg-black bg-opacity-40 z-50 flex justify-center items-center">
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-[100] flex justify-center items-center">
           <Account onClose={() => setShowPopup(false)} />
         </div>
       )}
 
-     <div className="pt-[140px]" />
-
+      {/* Spacing for fixed header */}
+      <div className="pt-[72px]" />
+      
+      {/* Background Overlay when menu is open */}
+      {isOpen && (
+          <div 
+            className="fixed inset-0 bg-black/40 backdrop-blur-[2px] z-40" 
+            onClick={() => setIsOpen(false)}
+          />
+      )}
     </>
   );
 };
